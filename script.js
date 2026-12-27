@@ -73,13 +73,17 @@ const mobileLinks = document.querySelectorAll('.mobile-link');
 function openMobileNav() {
   mobileNav.classList.add('open');
   hamburger.classList.add('open');
+  hamburger.setAttribute('aria-expanded', 'true');
   document.body.style.overflow = 'hidden';
+  mobileClose.focus();
 }
 
 function closeMobileNav() {
   mobileNav.classList.remove('open');
   hamburger.classList.remove('open');
+  hamburger.setAttribute('aria-expanded', 'false');
   document.body.style.overflow = '';
+  hamburger.focus();
 }
 
 hamburger.addEventListener('click', openMobileNav);
@@ -89,6 +93,14 @@ mobileLinks.forEach(link => link.addEventListener('click', closeMobileNav));
 // Close on outside click
 mobileNav.addEventListener('click', (e) => {
   if (e.target === mobileNav) closeMobileNav();
+});
+
+mobileNav.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeMobileNav();
+});
+
+window.matchMedia('(max-width: 1150px)').addEventListener('change', (e) => {
+  if (!e.matches && mobileNav.classList.contains('open')) closeMobileNav();
 });
 
 // ─── Smooth scroll for all anchor links ────────────────────────────────────
@@ -101,6 +113,16 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     const navHeight = navbar.offsetHeight;
     const targetTop = target.getBoundingClientRect().top + window.scrollY - navHeight - 20;
     window.scrollTo({ top: targetTop, behavior: 'smooth' });
+  });
+});
+
+const packageSelect = document.getElementById('reg-package');
+document.querySelectorAll('.pkg-cta-btn[data-package]').forEach(link => {
+  link.addEventListener('click', () => {
+    const option = packageSelect.querySelector(`option[data-package="${link.dataset.package}"]`);
+    if (!option) return;
+    packageSelect.value = option.value;
+    packageSelect.dispatchEvent(new Event('change', { bubbles: true }));
   });
 });
 
@@ -509,7 +531,7 @@ window.addEventListener('scroll', () => {
   const EMAILJS_SERVICE_ID = 'service_yddsboc';   // ← replace
   const EMAILJS_TEMPLATE_ID = 'template_zj9rppa';  // ← replace
 
-  emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+  window.emailjs?.init({ publicKey: EMAILJS_PUBLIC_KEY });
 
   // ── Form submit via EmailJS (no spam filtering) ──────────────────────────
   form.addEventListener('submit', async (e) => {
@@ -545,7 +567,7 @@ window.addEventListener('scroll', () => {
     };
 
     try {
-      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
+      await window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
 
       successBanner.classList.add('visible');
       successBanner.querySelectorAll('[data-en]').forEach(el => {
@@ -655,11 +677,13 @@ function calculateCalories() {
   const lb = document.getElementById('msgLightbox');
   const lbImg = document.getElementById('msgLightboxImg');
   if (!lb || !lbImg) return;
+  let clearImageTimer;
 
   window.openMsgLightbox = function (itemEl) {
     const img = itemEl.querySelector('img');
     if (!img) return;
-    lbImg.src = img.src;
+    clearTimeout(clearImageTimer);
+    lbImg.src = img.dataset.fullSrc || img.src;
     lbImg.alt = img.alt;
     lb.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -669,7 +693,7 @@ function calculateCalories() {
     lb.classList.remove('open');
     document.body.style.overflow = '';
     // Clear src slightly after animation so it doesn't flash
-    setTimeout(() => { lbImg.src = ''; }, 300);
+    clearImageTimer = setTimeout(() => lbImg.removeAttribute('src'), 300);
   };
 
   // Prevent click on the image itself from closing (only background click closes)
@@ -806,6 +830,9 @@ function calculateCalories() {
   };
 
   openBtn.addEventListener('click', window.openCalcDrawer);
+  document.querySelectorAll('[data-open-calculator]').forEach(button => {
+    button.addEventListener('click', window.openCalcDrawer);
+  });
   closeBtn && closeBtn.addEventListener('click', window.closeCalcDrawer);
   backdrop.addEventListener('click', window.closeCalcDrawer);
 
@@ -883,57 +910,7 @@ function calculateCaloriesDrawer() {
 }
 
 
-// --- About Flashcards Carousel ------------------------------------------
-(function initAboutFlashcards() {
-  const track = document.getElementById('aboutFcTrack');
-  const prevBtn = document.getElementById('aboutFcPrev');
-  const nextBtn = document.getElementById('aboutFcNext');
-  const dotsWrap = document.getElementById('aboutFcDots');
-  if (!track) return;
-
-  const cards = track.querySelectorAll('.about-fc-card');
-  const total = cards.length;
-  let current = 0;
-  let touchStartX = 0;
-
-  // Build dots
-  for (let i = 0; i < total; i++) {
-    const dot = document.createElement('button');
-    dot.className = 'about-fc-dot' + (i === 0 ? ' active' : '');
-    dot.setAttribute('aria-label', 'View card ' + (i + 1));
-    dot.addEventListener('click', () => goTo(i));
-    dotsWrap.appendChild(dot);
-  }
-
-  function isRtl() { return document.documentElement.getAttribute('dir') === 'rtl'; }
-
-  function updateUI() {
-    const cardW = cards[0].offsetWidth;
-    const offset = current * cardW;
-    track.style.transform = "translateX(px)";
-    dotsWrap.querySelectorAll('.about-fc-dot').forEach((d, i) => d.classList.toggle('active', i === current));
-  }
-
-  function goTo(index) {
-    if (index < 0) index = total - 1;
-    if (index >= total) index = 0;
-    current = index;
-    updateUI();
-  }
-
-  prevBtn && prevBtn.addEventListener('click', () => goTo(isRtl() ? current + 1 : current - 1));
-  nextBtn && nextBtn.addEventListener('click', () => goTo(isRtl() ? current - 1 : current + 1));
-
-  track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
-  track.addEventListener('touchend', e => {
-    const dx = e.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1));
-  });
-
-  window.addEventListener('resize', updateUI);
-})();
-
-// --- Client Videos Carousel (Auto-looping) --------------------------------
+// --- Client Videos Carousel ------------------------------------------------
 window.cvPlayVideo = function(e, index) {
   e.preventDefault(); e.stopPropagation();
   const wrap = e.currentTarget.closest('.client-video-wrap');
@@ -955,7 +932,6 @@ window.cvPlayVideo = function(e, index) {
   const total = slides.length;
   let current = 0;
   let touchStartX = 0;
-  let autoTimer;
 
   function isRtl() { return document.documentElement.getAttribute('dir') === 'rtl'; }
 
@@ -964,7 +940,7 @@ window.cvPlayVideo = function(e, index) {
     const dot = document.createElement('button');
     dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
     dot.setAttribute('aria-label', 'View video ' + (i + 1));
-    dot.addEventListener('click', () => { resetAuto(); goTo(i); });
+    dot.addEventListener('click', () => goTo(i));
     dotsWrap.appendChild(dot);
   }
 
@@ -994,45 +970,18 @@ window.cvPlayVideo = function(e, index) {
     updateUI();
   }
 
-  prevBtn && prevBtn.addEventListener('click', () => { resetAuto(); goTo(isRtl() ? current + 1 : current - 1); });
-  nextBtn && nextBtn.addEventListener('click', () => { resetAuto(); goTo(isRtl() ? current - 1 : current + 1); });
+  prevBtn && prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn && nextBtn.addEventListener('click', () => goTo(current + 1));
 
   track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
   track.addEventListener('touchend', e => {
     if(window.innerWidth > 860) return;
     const dx = e.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(dx) > 40) { resetAuto(); goTo(current + (dx < 0 ? 1 : -1)); }
+    if (Math.abs(dx) > 40) goTo(current + ((isRtl() ? dx > 0 : dx < 0) ? 1 : -1));
   });
-
-  function startAuto() { autoTimer = setInterval(() => goTo(current + 1), 5000); }
-  function resetAuto() { clearInterval(autoTimer); startAuto(); }
-
-  // Stop auto if a video is playing
-  slides.forEach(sld => {
-    const v = sld.querySelector('video');
-    if(v) {
-      v.addEventListener('play', () => clearInterval(autoTimer));
-      v.addEventListener('pause', startAuto);
-      v.addEventListener('ended', startAuto);
-    }
-  });
-
-  // Pause auto-loop on hover
-  const outer = document.querySelector('.client-videos-carousel');
-  if (outer) {
-    outer.addEventListener('mouseenter', () => clearInterval(autoTimer));
-    outer.addEventListener('mouseleave', () => {
-      // only resume if no video is playing
-      const anyPlaying = Array.from(slides).some(s => {
-        const v = s.querySelector('video');
-        return v && !v.paused;
-      });
-      if(!anyPlaying) startAuto();
-    });
-  }
 
   window.addEventListener('resize', updateUI);
-  startAuto();
+  langToggle?.addEventListener('click', updateUI);
 })();
 
 // ─── About Flashcards Swipeable Logic ──────────────────────────────────────

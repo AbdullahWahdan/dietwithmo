@@ -19,7 +19,7 @@
     fetchpriority="high" />
   <link rel="stylesheet" href="styles.css" />
   <!-- EmailJS SDK -->
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-JB308C2HZX"></script>
@@ -38,7 +38,7 @@
     <div class="container nav-inner">
       <a href="#hero" class="nav-logo">
         <img src="431249367_824868302991522_2055455087122326823_n.webp" alt="Diet With Mo Logo" width="960" height="960"
-          fetchpriority="high" decoding="async" />
+          decoding="async" />
         <div class="nav-logo-text">Diet With <span>Mo</span></div>
       </a>
       <ul class="nav-links">
@@ -48,7 +48,7 @@
         <li><a href="#success" data-en="Success Stories" data-ar="قصص النجاح">Success Stories</a></li>
         <li><a href="#testimonials" data-en="Testimonials" data-ar="آراء العملاء">Testimonials</a></li>
         <li><a href="#hall-of-fame" data-en="Hall of Fame" data-ar="قاعة المشاهير">Hall of Fame</a></li>
-        <li><a href="#calculator" data-en="Calculator" data-ar="حاسبة السعرات">Calculator</a></li>
+        <li><button type="button" class="nav-calculator" data-open-calculator data-en="Calculator" data-ar="حاسبة السعرات">Calculator</button></li>
         <li><a href="#packages" data-en="Packages" data-ar="الباقات">Packages</a></li>
         <li><a href="#contact" class="nav-cta-btn" data-en="Book Now" data-ar="احجز الآن">Book Now</a></li>
       </ul>
@@ -72,7 +72,7 @@
         <a href="#contact" class="nav-mobile-cta" data-en="Book Now" data-ar="احجز الآن">Book Now</a>
 
         <!-- Hamburger -->
-        <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-controls="mobileNav" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -90,6 +90,7 @@
     <a href="#testimonials" class="mobile-link" data-en="Testimonials" data-ar="آراء العملاء">Testimonials</a>
     <a href="#hall-of-fame" class="mobile-link" data-en="Hall of Fame" data-ar="قاعة المشاهير">Hall of Fame</a>
     <a href="#packages" class="mobile-link" data-en="Packages" data-ar="الباقات">Packages</a>
+    <button type="button" class="mobile-link" data-open-calculator data-en="Calculator" data-ar="حاسبة السعرات">Calculator</button>
   </div>
 
   <!-- ======== HERO ======== -->
@@ -119,12 +120,12 @@
             Better Health and Proper Nutrition Are Not a Luxury — They Are the Shortest Path to a Stronger Life.
           </p>
           <div class="hero-btns">
-            <a href="#contact" class="yellow-btn" id="heroCtaBtn" data-en="Start Your Journey" data-ar="ابدأ رحلتك">
+            <a href="#packages" class="yellow-btn" id="heroCtaBtn" data-en="View Athlete Packages" data-ar="شاهد باقات الرياضيين">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <path
                   d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.45 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
               </svg>
-              Start Your Journey
+              View Athlete Packages
             </a>
             <a href="#success" class="outline-btn" id="heroStoriesBtn" data-en="View Success Stories"
               data-ar="شاهد قصص النجاح">
@@ -885,153 +886,153 @@
       <div class="hof-panel" id="hof-panel-tennis" role="tabpanel" hidden>
         <div class="hof-grid">
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Tennis/Tennis-Eyad Ezzat.webp" alt="Eyad Ezzat" loading="lazy" width="960"
+              <img src="images/previews/Tennis-Eyad Ezzat.webp" alt="Eyad Ezzat" loading="lazy" width="960"
                 height="1280" decoding="async" />
             </div>
             <div class="hof-card-name">Eyad Ezzat</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Tennis/Tennis-Hassan Shoaib.webp" alt="Hassan Shoaib" loading="lazy"
+              <img src="images/previews/Tennis-Hassan Shoaib.webp" alt="Hassan Shoaib" loading="lazy"
                 width="720" height="1280" decoding="async" />
             </div>
             <div class="hof-card-name">Hassan Shoaib</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Tennis/Tennis-Joody ElKady.webp" alt="Joody ElKady" loading="lazy"
+              <img src="images/previews/Tennis-Joody ElKady.webp" alt="Joody ElKady" loading="lazy"
                 width="720" height="960" decoding="async" />
             </div>
             <div class="hof-card-name">Joody ElKady</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Tennis/Tennis-Lamis ElHussainy.webp" alt="Lamis ElHussainy" loading="lazy"
+              <img src="images/previews/Tennis-Lamis ElHussainy.webp" alt="Lamis ElHussainy" loading="lazy"
                 width="1080" height="1144" decoding="async" />
             </div>
             <div class="hof-card-name">Lamis ElHussainy</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Tennis/Tennis-Marwan Ehab.webp" alt="Marwan Ehab" loading="lazy"
+              <img src="images/previews/Tennis-Marwan Ehab.webp" alt="Marwan Ehab" loading="lazy"
                 width="1200" height="1600" decoding="async" />
             </div>
             <div class="hof-card-name">Marwan Ehab</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Tennis/Tennis-Merna Refaat.webp" alt="Merna Refaat" loading="lazy"
+              <img src="images/previews/Tennis-Merna Refaat.webp" alt="Merna Refaat" loading="lazy"
                 width="1080" height="1312" decoding="async" />
             </div>
             <div class="hof-card-name">Merna Refaat</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Tennis/Tennis-Mohamed Gendy.webp" alt="Mohamed Gendy" loading="lazy"
+              <img src="images/previews/Tennis-Mohamed Gendy.webp" alt="Mohamed Gendy" loading="lazy"
                 width="984" height="1034" decoding="async" />
             </div>
             <div class="hof-card-name">Mohamed Gendy</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Tennis/Tennis-Seif Sameh.webp" alt="Seif Sameh" loading="lazy" width="960"
+              <img src="images/previews/Tennis-Seif Sameh.webp" alt="Seif Sameh" loading="lazy" width="960"
                 height="1280" decoding="async" />
             </div>
             <div class="hof-card-name">Seif Sameh</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Tennis/Tennis-Yassin Abdelaziz.webp" alt="Yassin Abdelaziz" loading="lazy"
+              <img src="images/previews/Tennis-Yassin Abdelaziz.webp" alt="Yassin Abdelaziz" loading="lazy"
                 width="1200" height="1600" decoding="async" />
             </div>
             <div class="hof-card-name">Yassin Abdelaziz</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Tennis/Tennis-Youssef Mourid.webp" alt="Youssef Mourid" loading="lazy"
+              <img src="images/previews/Tennis-Youssef Mourid.webp" alt="Youssef Mourid" loading="lazy"
                 width="1075" height="1424" decoding="async" />
             </div>
             <div class="hof-card-name">Youssef Mourid</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/newPhotos/Abdellatif Mostafa- tennis.webp" alt="Abdellatif Mostafa"
+              <img src="images/previews/Abdellatif Mostafa- tennis.webp" alt="Abdellatif Mostafa"
                 loading="lazy" width="1080" height="1350" decoding="async" />
             </div>
             <div class="hof-card-name">Abdellatif Mostafa</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/newPhotos/Abdelrahman Yasser - Tennis.webp" alt="Abdelrahman Yasser"
+              <img src="images/previews/Abdelrahman Yasser - Tennis.webp" alt="Abdelrahman Yasser"
                 loading="lazy" width="1440" height="1920" decoding="async" />
             </div>
             <div class="hof-card-name">Abdelrahman Yasser</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/newPhotos/Gennyar Hussein - tennis.webp" alt="Gennyar Hussein"
+              <img src="images/previews/Gennyar Hussein - tennis.webp" alt="Gennyar Hussein"
                 loading="lazy" width="1440" height="1920" decoding="async" />
             </div>
             <div class="hof-card-name">Gennyar Hussein</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/newPhotos/Ibrahim Ramy - tennis.webp" alt="Ibrahim Ramy" loading="lazy"
+              <img src="images/previews/Ibrahim Ramy - tennis.webp" alt="Ibrahim Ramy" loading="lazy"
                 width="2020" height="2048" decoding="async" />
             </div>
             <div class="hof-card-name">Ibrahim Ramy</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/newPhotos/Mariam Yasser - Tennis.webp" alt="Mariam Yasser" loading="lazy"
+              <img src="images/previews/Mariam Yasser - Tennis.webp" alt="Mariam Yasser" loading="lazy"
                 width="1079" height="1230" decoding="async" />
             </div>
             <div class="hof-card-name">Mariam Yasser</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/newPhotos/Nour Yazid - tennis.webp" alt="Nour Yazid" loading="lazy"
+              <img src="images/previews/Nour Yazid - tennis.webp" alt="Nour Yazid" loading="lazy"
                 width="688" height="1280" decoding="async" />
             </div>
             <div class="hof-card-name">Nour Yazid</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/newPhotos/Raul Bazergy - tennis.webp" alt="Raul Bazergy" loading="lazy"
+              <img src="images/previews/Raul Bazergy - tennis.webp" alt="Raul Bazergy" loading="lazy"
                 width="828" height="1158" decoding="async" />
             </div>
             <div class="hof-card-name">Raul Bazergy</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/newPhotos/Sara Eldessouky - tennis.webp" alt="Sara Eldessouky"
+              <img src="images/previews/Sara Eldessouky - tennis.webp" alt="Sara Eldessouky"
                 loading="lazy" width="1170" height="1353" decoding="async" />
             </div>
             <div class="hof-card-name">Sara Eldessouky</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/newPhotos/Yassin Sanad - tennis.webp" alt="Yassin Sanad" loading="lazy"
+              <img src="images/previews/Yassin Sanad - tennis.webp" alt="Yassin Sanad" loading="lazy"
                 width="1200" height="1599" decoding="async" />
             </div>
             <div class="hof-card-name">Yassin Sanad</div>
@@ -1044,177 +1045,177 @@
       <div class="hof-panel hof-panel--active" id="hof-panel-football" role="tabpanel">
         <div class="hof-grid hof-grid--center">
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Football/Abdo ElKomy.webp" alt="Abdo ElKomy" loading="lazy"
+              <img src="images/previews/Abdo ElKomy.webp" alt="Abdo ElKomy" loading="lazy"
                 width="1122" height="1402" decoding="async" />
             </div>
             <div class="hof-card-name">Abdo ElKomy</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Football/Adam El Kazaz.webp" alt="Adam El Kazaz" loading="lazy"
+              <img src="images/previews/Adam El Kazaz.webp" alt="Adam El Kazaz" loading="lazy"
                 width="1122" height="1402" decoding="async" />
             </div>
             <div class="hof-card-name">Adam El Kazaz</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Football/Adham Nabil.webp" alt="Adham Nabil" loading="lazy"
+              <img src="images/previews/Adham Nabil.webp" alt="Adham Nabil" loading="lazy"
                 width="1122" height="1402" decoding="async" />
             </div>
             <div class="hof-card-name">Adham Nabil</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Football/Ahmed Abdelnaby.webp" alt="Ahmed Abdelnaby" loading="lazy"
+              <img src="images/previews/Ahmed Abdelnaby.webp" alt="Ahmed Abdelnaby" loading="lazy"
                 width="1080" height="1228" decoding="async" />
             </div>
             <div class="hof-card-name">Ahmed Abdelnaby</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Football/Ahmed El Feky.webp" alt="Ahmed El Feky" loading="lazy"
+              <img src="images/previews/Ahmed El Feky.webp" alt="Ahmed El Feky" loading="lazy"
                 width="1122" height="1402" decoding="async" />
             </div>
             <div class="hof-card-name">Ahmed El Feky</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Football/Ahmed Safwat.webp" alt="Ahmed Safwat" loading="lazy"
+              <img src="images/previews/Ahmed Safwat.webp" alt="Ahmed Safwat" loading="lazy"
                 width="1122" height="1402" decoding="async" />
             </div>
             <div class="hof-card-name">Ahmed Safwat</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Football/Ali Hassan.webp" alt="Ali Hassan" loading="lazy"
+              <img src="images/previews/Ali Hassan.webp" alt="Ali Hassan" loading="lazy"
                 width="1122" height="1402" decoding="async" />
             </div>
             <div class="hof-card-name">Ali Hassan</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Football/Amr Elgazzar.webp" alt="Amr Elgazzar" loading="lazy" width="1080"
+              <img src="images/previews/Amr Elgazzar.webp" alt="Amr Elgazzar" loading="lazy" width="1080"
                 height="1212" decoding="async" />
             </div>
             <div class="hof-card-name">Amr Elgazzar</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Football/Amr Hossam.webp" alt="Amr Hossam" loading="lazy" width="1080"
+              <img src="images/previews/Amr Hossam.webp" alt="Amr Hossam" loading="lazy" width="1080"
                 height="1320" decoding="async" />
             </div>
             <div class="hof-card-name">Amr Hossam</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Football/Charles Ekpenyong.webp" alt="Charles Ekpenyong" loading="lazy"
+              <img src="images/previews/Charles Ekpenyong.webp" alt="Charles Ekpenyong" loading="lazy"
                 width="1080" height="1080" decoding="async" />
             </div>
             <div class="hof-card-name">Charles Ekpenyong</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Football/Gabriel Orok.webp" alt="Gabriel Orok" loading="lazy" width="1080"
+              <img src="images/previews/Gabriel Orok.webp" alt="Gabriel Orok" loading="lazy" width="1080"
                 height="1258" decoding="async" />
             </div>
             <div class="hof-card-name">Gabriel Orok</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Football/Maata Magasa.webp" alt="Maata Magasa" loading="lazy"
+              <img src="images/previews/Maata Magasa.webp" alt="Maata Magasa" loading="lazy"
                 width="1120" height="1400" decoding="async" />
             </div>
             <div class="hof-card-name">Maata Magasa</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Football/Mahmoud Sultan.webp" alt="Mahmoud Sultan" loading="lazy"
+              <img src="images/previews/Mahmoud Sultan.webp" alt="Mahmoud Sultan" loading="lazy"
                 width="1122" height="1402" decoding="async" />
             </div>
             <div class="hof-card-name">Mahmoud Sultan</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Football/Marwan Khaled.webp" alt="Marwan Khaled" loading="lazy"
+              <img src="images/previews/Marwan Khaled.webp" alt="Marwan Khaled" loading="lazy"
                 width="1122" height="1402" decoding="async" />
             </div>
             <div class="hof-card-name">Marwan Khaled</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Football/Moussa Mohamed.webp" alt="Moussa Mohamed" loading="lazy"
+              <img src="images/previews/Moussa Mohamed.webp" alt="Moussa Mohamed" loading="lazy"
                 width="1122" height="1402" decoding="async" />
             </div>
             <div class="hof-card-name">Moussa Mohamed</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Football/Omar Adelfattah.webp" alt="Omar Adelfattah" loading="lazy"
+              <img src="images/previews/Omar Adelfattah.webp" alt="Omar Adelfattah" loading="lazy"
                 width="1122" height="1402" decoding="async" />
             </div>
             <div class="hof-card-name">Omar Adelfattah</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Football/Pier Sameh.webp" alt="Pier Sameh" loading="lazy"
+              <img src="images/previews/Pier Sameh.webp" alt="Pier Sameh" loading="lazy"
                 width="1122" height="1402" decoding="async" />
             </div>
             <div class="hof-card-name">Pier Sameh</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Football/Yassin Moussa.webp" alt="Yassin Moussa" loading="lazy"
+              <img src="images/previews/Yassin Moussa.webp" alt="Yassin Moussa" loading="lazy"
                 width="1122" height="1402" decoding="async" />
             </div>
             <div class="hof-card-name">Yassin Moussa</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Football/Youssef Abdeltawab.webp" alt="Youssef Abdeltawab" loading="lazy"
+              <img src="images/previews/Youssef Abdeltawab.webp" alt="Youssef Abdeltawab" loading="lazy"
                 width="1122" height="1402" decoding="async" />
             </div>
             <div class="hof-card-name">Youssef Abdeltawab</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Football/Youssef El Tabakh.webp" alt="Youssef El Tabakh" loading="lazy"
+              <img src="images/previews/Youssef El Tabakh.webp" alt="Youssef El Tabakh" loading="lazy"
                 width="1122" height="1402" decoding="async" />
             </div>
             <div class="hof-card-name">Youssef El Tabakh</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Football/Youssef Shika.webp" alt="Youssef Shika" loading="lazy"
+              <img src="images/previews/Youssef Shika.webp" alt="Youssef Shika" loading="lazy"
                 width="1122" height="1402" decoding="async" />
             </div>
             <div class="hof-card-name">Youssef Shika</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Football/Zain Balbaa.webp" alt="Zain Balbaa" loading="lazy"
+              <img src="images/previews/Zain Balbaa.webp" alt="Zain Balbaa" loading="lazy"
                 width="1122" height="1402" decoding="async" />
             </div>
             <div class="hof-card-name">Zain Balbaa</div>
@@ -1227,17 +1228,17 @@
       <div class="hof-panel" id="hof-panel-taekwondo" role="tabpanel" hidden>
         <div class="hof-grid hof-grid--center">
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Taekondo/Taekondo-Jana Khattab.webp" alt="Jana Khattab" loading="lazy"
+              <img src="images/previews/Taekondo-Jana Khattab.webp" alt="Jana Khattab" loading="lazy"
                 width="1078" height="1346" decoding="async" />
             </div>
             <div class="hof-card-name">Jana Khattab</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/newPhotos/Khaled Waleed - Taekondo.webp" alt="Khaled Waleed" loading="lazy"
+              <img src="images/previews/Khaled Waleed - Taekondo.webp" alt="Khaled Waleed" loading="lazy"
                 width="1077" height="705" decoding="async" />
             </div>
             <div class="hof-card-name">Khaled Waleed</div>
@@ -1250,9 +1251,9 @@
       <div class="hof-panel" id="hof-panel-shooting" role="tabpanel" hidden>
         <div class="hof-grid hof-grid--center">
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Shooting/Yassin Ehab.webp" alt="Yassin Ehab" loading="lazy" width="847"
+              <img src="images/previews/Yassin Ehab.webp" alt="Yassin Ehab" loading="lazy" width="847"
                 height="568" decoding="async" />
             </div>
             <div class="hof-card-name">Yassin Ehab</div>
@@ -1265,9 +1266,9 @@
       <div class="hof-panel" id="hof-panel-horsemanship" role="tabpanel" hidden>
         <div class="hof-grid hof-grid--center">
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/Horsemanship/Talaat Ehab.webp" alt="Talaat Ehab" loading="lazy" width="939"
+              <img src="images/previews/Talaat Ehab.webp" alt="Talaat Ehab" loading="lazy" width="939"
                 height="559" decoding="async" />
             </div>
             <div class="hof-card-name">Talaat Ehab</div>
@@ -1280,9 +1281,9 @@
       <div class="hof-panel" id="hof-panel-basketball" role="tabpanel" hidden>
         <div class="hof-grid hof-grid--center">
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/newPhotos/Abdallah Haitham - basketball.webp" alt="Abdallah Haitham"
+              <img src="images/previews/Abdallah Haitham - basketball.webp" alt="Abdallah Haitham"
                 loading="lazy" width="1073" height="1338" decoding="async" />
             </div>
             <div class="hof-card-name">Abdallah Haitham</div>
@@ -1295,17 +1296,17 @@
       <div class="hof-panel" id="hof-panel-judo" role="tabpanel" hidden>
         <div class="hof-grid hof-grid--center">
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/newPhotos/Aly Roushdy - judo.webp" alt="Aly Roushdy" loading="lazy"
+              <img src="images/previews/Aly Roushdy - judo.webp" alt="Aly Roushdy" loading="lazy"
                 width="1077" height="1260" decoding="async" />
             </div>
             <div class="hof-card-name">Aly Roushdy</div>
           </div>
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/newPhotos/Omar Ahmed - judo.webp" alt="Omar Ahmed" loading="lazy"
+              <img src="images/previews/Omar Ahmed - judo.webp" alt="Omar Ahmed" loading="lazy"
                 width="597" height="1280" decoding="async" />
             </div>
             <div class="hof-card-name">Omar Ahmed</div>
@@ -1318,9 +1319,9 @@
       <div class="hof-panel" id="hof-panel-squash" role="tabpanel" hidden>
         <div class="hof-grid hof-grid--center">
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/newPhotos/Kenzy Ayman - Squash.webp" alt="Kenzy Ayman" loading="lazy"
+              <img src="images/previews/Kenzy Ayman - Squash.webp" alt="Kenzy Ayman" loading="lazy"
                 width="1078" height="1349" decoding="async" />
             </div>
             <div class="hof-card-name">Kenzy Ayman</div>
@@ -1333,9 +1334,9 @@
       <div class="hof-panel" id="hof-panel-swimming" role="tabpanel" hidden>
         <div class="hof-grid hof-grid--center">
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/newPhotos/Mohamed Alfy - Swimming.webp" alt="Mohamed Alfy" loading="lazy"
+              <img src="images/previews/Mohamed Alfy - Swimming.webp" alt="Mohamed Alfy" loading="lazy"
                 width="1080" height="956" decoding="async" />
             </div>
             <div class="hof-card-name">Mohamed Alfy</div>
@@ -1348,9 +1349,9 @@
       <div class="hof-panel" id="hof-panel-padel" role="tabpanel" hidden>
         <div class="hof-grid hof-grid--center">
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/newPhotos/Omar Medhat - Padel.webp" alt="Omar Medhat" loading="lazy"
+              <img src="images/previews/Omar Medhat - Padel.webp" alt="Omar Medhat" loading="lazy"
                 width="1080" height="769" decoding="async" />
             </div>
             <div class="hof-card-name">Omar Medhat</div>
@@ -1363,9 +1364,9 @@
       <div class="hof-panel" id="hof-panel-badminton" role="tabpanel" hidden>
         <div class="hof-grid hof-grid--center">
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/newPhotos/Sara AlSaleh - Badminton.webp" alt="Sara AlSaleh" loading="lazy"
+              <img src="images/previews/Sara AlSaleh - Badminton.webp" alt="Sara AlSaleh" loading="lazy"
                 width="1078" height="704" decoding="async" />
             </div>
             <div class="hof-card-name">Sara AlSaleh</div>
@@ -1378,9 +1379,9 @@
       <div class="hof-panel" id="hof-panel-karate" role="tabpanel" hidden>
         <div class="hof-grid hof-grid--center">
 
-          <div class="hof-card reveal">
+          <div class="hof-card">
             <div class="hof-card-img-wrap">
-              <img src="images/hall_of_fame/newPhotos/Yehia Walid - Karate.webp" alt="Yehia Walid" loading="lazy"
+              <img src="images/previews/Yehia Walid - Karate.webp" alt="Yehia Walid" loading="lazy"
                 width="1200" height="1600" decoding="async" />
             </div>
             <div class="hof-card-name">Yehia Walid</div>
@@ -1530,21 +1531,21 @@
 
         <div class="msg-item" onclick="openMsgLightbox(this)">
           <div class="msg-frame">
-            <img src="images/messeges/WhatsApp Image 2026-02-24 at 3.14.50 AM.webp" alt="Client message" loading="lazy"
+            <img src="images/previews/WhatsApp Image 2026-02-24 at 3.14.50 AM.webp" data-full-src="images/messeges/WhatsApp Image 2026-02-24 at 3.14.50 AM.webp" alt="Client message" loading="lazy"
               width="896" height="377" decoding="async" />
           </div>
         </div>
 
         <div class="msg-item" onclick="openMsgLightbox(this)">
           <div class="msg-frame">
-            <img src="images/messeges/WhatsApp Image 2026-02-24 at 3.14.50 AM (1).webp" alt="Client message"
+            <img src="images/previews/WhatsApp Image 2026-02-24 at 3.14.50 AM (1).webp" data-full-src="images/messeges/WhatsApp Image 2026-02-24 at 3.14.50 AM (1).webp" alt="Client message"
               loading="lazy" width="737" height="582" decoding="async" />
           </div>
         </div>
 
         <div class="msg-item" onclick="openMsgLightbox(this)">
           <div class="msg-frame">
-            <img src="images/messeges/WhatsApp Image 2026-02-24 at 3.14.50 AM (2).webp" alt="Client message"
+            <img src="images/previews/WhatsApp Image 2026-02-24 at 3.14.50 AM (2).webp" data-full-src="images/messeges/WhatsApp Image 2026-02-24 at 3.14.50 AM (2).webp" alt="Client message"
               loading="lazy" width="723" height="587" decoding="async" />
           </div>
         </div>
@@ -1558,7 +1559,7 @@
 
         <div class="msg-item" onclick="openMsgLightbox(this)">
           <div class="msg-frame">
-            <img src="images/messeges/WhatsApp Image 2026-02-24 at 3.14.51 AM (1).webp" alt="Client message"
+            <img src="images/previews/WhatsApp Image 2026-02-24 at 3.14.51 AM (1).webp" data-full-src="images/messeges/WhatsApp Image 2026-02-24 at 3.14.51 AM (1).webp" alt="Client message"
               loading="lazy" width="681" height="522" decoding="async" />
           </div>
         </div>
@@ -1579,56 +1580,56 @@
 
         <div class="msg-item" onclick="openMsgLightbox(this)">
           <div class="msg-frame">
-            <img src="images/messeges/WhatsApp Image 2026-02-24 at 3.14.51 AM (4).webp" alt="Client message"
+            <img src="images/previews/WhatsApp Image 2026-02-24 at 3.14.51 AM (4).webp" data-full-src="images/messeges/WhatsApp Image 2026-02-24 at 3.14.51 AM (4).webp" alt="Client message"
               loading="lazy" width="746" height="533" decoding="async" />
           </div>
         </div>
 
         <div class="msg-item" onclick="openMsgLightbox(this)">
           <div class="msg-frame">
-            <img src="images/messeges/WhatsApp Image 2026-02-24 at 3.14.51 AM (5).webp" alt="Client message"
+            <img src="images/previews/WhatsApp Image 2026-02-24 at 3.14.51 AM (5).webp" data-full-src="images/messeges/WhatsApp Image 2026-02-24 at 3.14.51 AM (5).webp" alt="Client message"
               loading="lazy" width="747" height="461" decoding="async" />
           </div>
         </div>
 
         <div class="msg-item" onclick="openMsgLightbox(this)">
           <div class="msg-frame">
-            <img src="images/messeges/WhatsApp Image 2026-02-24 at 3.14.51 AM (6).webp" alt="Client message"
+            <img src="images/previews/WhatsApp Image 2026-02-24 at 3.14.51 AM (6).webp" data-full-src="images/messeges/WhatsApp Image 2026-02-24 at 3.14.51 AM (6).webp" alt="Client message"
               loading="lazy" width="668" height="572" decoding="async" />
           </div>
         </div>
 
         <div class="msg-item" onclick="openMsgLightbox(this)">
           <div class="msg-frame">
-            <img src="images/messeges/WhatsApp Image 2026-02-24 at 3.14.51 AM (7).webp" alt="Client message"
+            <img src="images/previews/WhatsApp Image 2026-02-24 at 3.14.51 AM (7).webp" data-full-src="images/messeges/WhatsApp Image 2026-02-24 at 3.14.51 AM (7).webp" alt="Client message"
               loading="lazy" width="800" height="310" decoding="async" />
           </div>
         </div>
 
         <div class="msg-item" onclick="openMsgLightbox(this)">
           <div class="msg-frame">
-            <img src="images/messeges/WhatsApp Image 2026-02-24 at 3.14.52 AM.webp" alt="Client message" loading="lazy"
+            <img src="images/previews/WhatsApp Image 2026-02-24 at 3.14.52 AM.webp" data-full-src="images/messeges/WhatsApp Image 2026-02-24 at 3.14.52 AM.webp" alt="Client message" loading="lazy"
               width="1599" height="520" decoding="async" />
           </div>
         </div>
 
         <div class="msg-item" onclick="openMsgLightbox(this)">
           <div class="msg-frame">
-            <img src="images/messeges/WhatsApp Image 2026-02-24 at 3.14.52 AM (1).webp" alt="Client message"
+            <img src="images/previews/WhatsApp Image 2026-02-24 at 3.14.52 AM (1).webp" data-full-src="images/messeges/WhatsApp Image 2026-02-24 at 3.14.52 AM (1).webp" alt="Client message"
               loading="lazy" width="690" height="285" decoding="async" />
           </div>
         </div>
 
         <div class="msg-item" onclick="openMsgLightbox(this)">
           <div class="msg-frame">
-            <img src="images/messeges/WhatsApp Image 2026-02-24 at 3.14.52 AM (2).webp" alt="Client message"
+            <img src="images/previews/WhatsApp Image 2026-02-24 at 3.14.52 AM (2).webp" data-full-src="images/messeges/WhatsApp Image 2026-02-24 at 3.14.52 AM (2).webp" alt="Client message"
               loading="lazy" width="628" height="245" decoding="async" />
           </div>
         </div>
 
         <div class="msg-item" onclick="openMsgLightbox(this)">
           <div class="msg-frame">
-            <img src="images/messeges/WhatsApp Image 2026-02-24 at 3.47.29 AM.webp" alt="Client message" loading="lazy"
+            <img src="images/previews/WhatsApp Image 2026-02-24 at 3.47.29 AM.webp" data-full-src="images/messeges/WhatsApp Image 2026-02-24 at 3.47.29 AM.webp" alt="Client message" loading="lazy"
               width="1080" height="1159" decoding="async" />
           </div>
         </div>
@@ -1650,7 +1651,7 @@
         <line x1="6" y1="6" x2="18" y2="18"></line>
       </svg>
     </button>
-    <img id="msgLightboxImg" src="" alt="Client message full size" />
+    <img id="msgLightboxImg" alt="Client message full size" />
   </div>
 
 
@@ -1665,199 +1666,57 @@
   <!-- ======== PACKAGES ======== -->
   <section id="packages">
     <div class="container">
-
-      <div class="pkg-header reveal">
-        <div class="pkg-label" data-en="Choose Your Plan" data-ar="اختر خطتك">Choose Your Plan</div>
-        <h2 class="section-title">
-          <span data-en="Our " data-ar="">Our </span><span><span data-en="Package"
-              data-ar="باقاتنا">Packages</span></span>
-        </h2>
-        <p class="section-subtitle" data-en="The package that fits your goals and commitment level."
-          data-ar="الباقة التي تناسب أهدافك ومستوى التزامك.">Select the package that fits your goals and commitment
-          level.</p>
+      <div class="pkg-header">
+        <h2 class="section-title" data-en="Athlete Nutrition Packages" data-ar="باقات التغذية للرياضيين">Athlete Nutrition Packages</h2>
+        <p class="section-subtitle" data-en="Compare the support, follow-up, and turnaround time for each plan." data-ar="قارن بين الباقتين من حيث الدعم والمتابعة ومدة إعداد الخطط.">Compare the support, follow-up, and turnaround time for each plan.</p>
       </div>
 
-      <div class="pkg-grid reveal">
-
-        <!-- Package 1 -->
-        <div class="pkg-card pkg-card--featured">
-          <div class="pkg-most-popular" data-en="Most Popular" data-ar="الأكثر طلباً">Most Popular</div>
+      <div class="pkg-grid">
+        <article class="pkg-card" aria-labelledby="professional-athlete-title">
           <div class="pkg-card-top">
-            <div class="pkg-badge" data-en="Per Month" data-ar="شهرياً">Per Month</div>
-            <div class="pkg-tier pkg-tier--gold" data-en="Elite" data-ar="ايليت">Elite</div>
-            <div class="pkg-price">2000<span class="pkg-currency"> LE</span><span class="pkg-per-month"
-                style="font-size:0.55em;opacity:0.8;font-weight:500">/Month</span></div>
-            <div class="pkg-price-note" data-en="Package" data-ar="الباقة">Package</div>
+            <h3 id="professional-athlete-title" class="pkg-tier" data-en="Professional Athlete Package" data-ar="باقة الرياضي المحترف">Professional Athlete Package</h3>
+            <p class="pkg-price"><bdi>6,000</bdi> <span class="pkg-currency" data-en="EGP" data-ar="جنيه مصري">EGP</span></p>
+            <p class="pkg-price-note" data-en="3 months" data-ar="3 أشهر">3 months</p>
           </div>
           <ul class="pkg-features">
-            <li>
-              <svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              <span data-en="Onboarding call after registration with Dr. Mohamed"
-                data-ar="مكالمة ترحيبية بعد التسجيل مع د/ محمد">Onboarding call after registration with Dr.
-                Mohamed</span>
-            </li>
-            <li>
-              <svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              <span
-                data-en="A personalized diet plan built around your goals — designed to enhance your health and performance, not just for weight loss"
-                data-ar="خطة غذائية مخصصة حول أهدافك — مصممة لتعزيز صحتك وأدائك، وليس فقط لخسارة الوزن">A personalized
-                diet plan built around your goals — designed to enhance your health and performance, not just for weight
-                loss</span>
-            </li>
-            <li>
-              <svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              <span data-en="A tailored plan for supplements and vitamins that match your specific needs"
-                data-ar="خطة مخصصة للمكملات والفيتامينات التي تناسب احتياجاتك">A tailored plan for supplements and
-                vitamins that match your specific needs</span>
-            </li>
-            <li>
-              <svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              <span data-en="A clear short- and long-term strategy outlining your journey and objectives"
-                data-ar="استراتيجية واضحة قصيرة وطويلة المدى توضح رحلتك وأهدافك">A clear short- and long-term strategy
-                outlining your journey and objectives</span>
-            </li>
-            <li>
-              <svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              <span data-en="All your inquiries answered within 24 hours"
-                data-ar="جميع استفساراتك تُجاب خلال 24 ساعة">All your inquiries answered within 24 hours</span>
-            </li>
-            <li>
-              <svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              <span data-en="Check-ins and follow-up every day to ensure your consistency and steady progress"
-                data-ar="متابعة يومية لضمان التزامك وتقدمك المستمر">Check-ins and follow-up every day to ensure your
-                consistency and steady progress</span>
-            </li>
-            <li>
-              <svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              <span data-en="Regular plan assessments and adjustments every 7 days"
-                data-ar="تقييمات وتعديلات دورية كل 7 أيام">Regular plan assessments and adjustments every 7 days</span>
-            </li>
-            <li>
-              <svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              <span
-                data-en="One-to-one meeting with the doctor every 7 days (online or offline) to review all the details and keep you motivated"
-                data-ar="اجتماع فردي مع الدكتور كل 7 أيام (أونلاين أو حضوري) لمراجعة كل التفاصيل وإبقائك متحفزاً">One-to-one
-                meeting with the doctor every 7 days (online or offline) to review all the details and keep you
-                motivated</span>
-            </li>
+            <li data-en="A personalized nutrition plan based on your needs, sport, training schedule, and goals." data-ar="خطة تغذية مخصصة حسب احتياجاتك ونوع رياضتك وجدول تدريباتك وأهدافك.">A personalized nutrition plan based on your needs, sport, training schedule, and goals.</li>
+            <li data-en="A weekly follow-up call to assess progress and make adjustments." data-ar="مكالمة متابعة أسبوعية لتقييم تقدمك وإجراء التعديلات اللازمة.">A weekly follow-up call to assess progress and make adjustments.</li>
+            <li data-en="WhatsApp support with a response within 24–48 hours." data-ar="دعم عبر واتساب والرد خلال 24–48 ساعة.">WhatsApp support with a response within 24–48 hours.</li>
+            <li data-en="Nutrition plans and changes within 1–2 working days." data-ar="إعداد خطط التغذية وتعديلها خلال يوم إلى يومي عمل.">Nutrition plans and changes within 1–2 working days.</li>
+            <li data-en="Ongoing monitoring of nutritional progress and performance goals." data-ar="متابعة مستمرة لتقدمك الغذائي وأهداف أدائك الرياضي.">Ongoing monitoring of nutritional progress and performance goals.</li>
           </ul>
-          <a href="#contact" class="pkg-cta-btn pkg-cta-btn--gold" data-en="Choose Package" data-ar="اختر الباقة">Choose
-            Package</a>
-        </div>
+          <a href="#contact" class="pkg-cta-btn" data-package="professional-athlete" data-en="Choose Professional" data-ar="اختر باقة المحترف">Choose Professional</a>
+        </article>
 
-        <!-- Package 2 — Premium 3 Months -->
-        <div class="pkg-card">
+        <article class="pkg-card pkg-card--featured" aria-labelledby="very-elite-athlete-title">
           <div class="pkg-card-top">
-            <div class="pkg-badge" data-en="3 Months" data-ar="3 أشهر">3 Months</div>
-            <div class="pkg-tier pkg-tier--gold" data-en="Premium" data-ar="بريميوم">Premium</div>
-            <div class="pkg-price">5,000<span class="pkg-currency"> LE</span><span class="pkg-per-month"
-                style="font-size:0.55em;opacity:0.8;font-weight:500">/3 Months</span></div>
-            <div class="pkg-price-note" data-en="Package" data-ar="الباقة">Package</div>
+            <h3 id="very-elite-athlete-title" class="pkg-tier pkg-tier--gold" data-en="Very Elite Athlete Package" data-ar="باقة نخبة الرياضيين">Very Elite Athlete Package</h3>
+            <p class="pkg-price"><bdi>12,000</bdi> <span class="pkg-currency" data-en="EGP" data-ar="جنيه مصري">EGP</span></p>
+            <p class="pkg-price-note" data-en="3 months · Monthly payment available" data-ar="3 أشهر · الدفع الشهري متاح">3 months · Monthly payment available</p>
           </div>
+          <p data-en="Personal nutrition management built around your performance, training, and goals." data-ar="إدارة شخصية لتغذيتك تراعي أداءك الرياضي وتدريباتك وأهدافك.">Personal nutrition management built around your performance, training, and goals.</p>
+          <h4 class="pkg-subheading" data-en="What makes this package different?" data-ar="ما الذي يميّز هذه الباقة؟">What makes this package different?</h4>
           <ul class="pkg-features">
-            <li>
-              <svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              <span data-en="Onboarding call after registration with Dr. Mohamed"
-                data-ar="مكالمة ترحيبية بعد التسجيل مع د/ محمد">Onboarding call after registration with Dr.
-                Mohamed</span>
-            </li>
-            <li>
-              <svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              <span
-                data-en="A personalized diet plan built around your goals — designed to enhance your health and performance, not just for weight loss"
-                data-ar="خطة غذائية مخصصة حول أهدافك — مصممة لتعزيز صحتك وأدائك، وليس فقط لخسارة الوزن">A personalized
-                diet plan built around your goals — designed to enhance your health and performance, not just for weight
-                loss</span>
-            </li>
-            <li>
-              <svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              <span data-en="A tailored plan for supplements and vitamins that match your specific needs"
-                data-ar="خطة مخصصة للمكملات والفيتامينات التي تناسب احتياجاتك">A tailored plan for supplements and
-                vitamins that match your specific needs</span>
-            </li>
-            <li>
-              <svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              <span data-en="A clear short- and long-term strategy outlining your journey and objectives"
-                data-ar="استراتيجية واضحة قصيرة وطويلة المدى توضح رحلتك وأهدافك">A clear short- and long-term strategy
-                outlining your journey and objectives</span>
-            </li>
-            <li>
-              <svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              <span data-en="All your inquiries answered within 24 hours"
-                data-ar="جميع استفساراتك تُجاب خلال 24 ساعة">All your inquiries answered within 24 hours</span>
-            </li>
-            <li>
-              <svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              <span data-en="Check-ins and follow-up every day to ensure your consistency and steady progress"
-                data-ar="متابعة يومية لضمان التزامك وتقدمك المستمر">Check-ins and follow-up every day to ensure your
-                consistency and steady progress</span>
-            </li>
-            <li>
-              <svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              <span data-en="Regular plan assessments and adjustments every 7 days"
-                data-ar="تقييمات وتعديلات دورية كل 7 أيام">Regular plan assessments and adjustments every 7 days</span>
-            </li>
-            <li>
-              <svg class="pkg-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              <span
-                data-en="One-to-one meeting with the doctor every 7 days (online or offline) to review all the details and keep you motivated"
-                data-ar="اجتماع فردي مع الدكتور كل 7 أيام (أونلاين أو حضوري) لمراجعة كل التفاصيل وإبقائك متحفزاً">One-to-one
-                meeting with the doctor every 7 days (online or offline) to review all the details and keep you
-                motivated</span>
-            </li>
+            <li><strong data-en="Priority access to Dr. Mohamed Khaled" data-ar="أولوية التواصل مع د. محمد خالد">Priority access to Dr. Mohamed Khaled</strong>
+              <span data-en="Daily direct communication and priority WhatsApp support for closer personal attention." data-ar="تواصل مباشر يوميًا ودعم بالأولوية عبر واتساب لمتابعة شخصية أقرب.">Daily direct communication and priority WhatsApp support for closer personal attention.</span></li>
+            <li><strong data-en="Same-day service" data-ar="الخدمة في اليوم نفسه">Same-day service</strong>
+              <span data-en="Your nutrition plans and requested changes are handled on the same day." data-ar="تُعدّ خطط التغذية وتُنفّذ التعديلات المطلوبة في اليوم نفسه.">Your nutrition plans and requested changes are handled on the same day.</span></li>
+            <li><strong data-en="Exclusive personalized management" data-ar="إدارة غذائية شخصية وحصرية">Exclusive personalized management</strong>
+              <span data-en="Daily follow-up, weekly consultations, training schedule monitoring, and detailed weekly and monthly performance reports." data-ar="متابعة يومية واستشارات أسبوعية ومتابعة لجدول التدريبات وتقارير أداء مفصّلة أسبوعية وشهرية.">Daily follow-up, weekly consultations, training schedule monitoring, and detailed weekly and monthly performance reports.</span></li>
           </ul>
-          <a href="#contact" class="pkg-cta-btn pkg-cta-btn--gold" data-en="Choose Package" data-ar="اختر الباقة">Choose
-            Package</a>
-        </div>
-
+          <h4 class="pkg-subheading" data-en="Additional services" data-ar="خدمات إضافية">Additional services</h4>
+          <ul class="pkg-features">
+            <li data-en="Weekly follow-up calls to assess progress and discuss performance." data-ar="مكالمات متابعة أسبوعية لتقييم التقدم ومناقشة الأداء.">Weekly follow-up calls to assess progress and discuss performance.</li>
+            <li data-en="Individual monthly progress reports." data-ar="تقارير شهرية فردية عن تقدمك.">Individual monthly progress reports.</li>
+            <li data-en="Training schedule monitoring to tailor nutritional support." data-ar="متابعة جدول تدريباتك لتوفير الدعم الغذائي المناسب.">Training schedule monitoring to tailor nutritional support.</li>
+            <li data-en="Intensive monitoring and personalized nutritional management." data-ar="متابعة مكثفة وإدارة غذائية مخصصة.">Intensive monitoring and personalized nutritional management.</li>
+          </ul>
+          <div class="pkg-eligibility">
+            <h4 class="pkg-subheading" data-en="Limited availability · Maximum 10 athletes" data-ar="الأماكن محدودة · 10 رياضيين كحد أقصى">Limited availability · Maximum 10 athletes</h4>
+            <p data-en="Exclusively for elite, professional, and national team athletes. Dr. Mohamed Khaled personally selects athletes based on their level and suitability for the service." data-ar="الباقة مخصصة حصريًا لرياضيي النخبة والمحترفين ولاعبي المنتخبات الوطنية. يختار د. محمد خالد الرياضيين بنفسه بحسب مستواهم ومدى ملاءمة الخدمة لهم.">Exclusively for elite, professional, and national team athletes. Dr. Mohamed Khaled personally selects athletes based on their level and suitability for the service.</p>
+          </div>
+          <a href="#contact" class="pkg-cta-btn pkg-cta-btn--gold" data-package="very-elite-athlete" data-en="Apply for Very Elite" data-ar="تقدّم لباقة النخبة">Apply for Very Elite</a>
+        </article>
       </div>
     </div>
   </section>
@@ -1885,6 +1744,18 @@
       <!-- Registration Form Card -->
       <div class="reg-card reveal">
         <form id="registrationForm" novalidate>
+          <!-- Package selection -->
+          <div class="form-group form-group--full">
+            <label class="form-label" for="reg-package" data-en="Choose Your Package *" data-ar="اختر باقتك *">Choose
+              Your Package *</label>
+            <select class="form-select reg-package-select" id="reg-package" name="package" required>
+              <option value="" data-en="— Select a package —" data-ar="— اختر باقة —">— Select a package —</option>
+              <option value="Professional Athlete Package — 6,000 EGP / 3 months" data-package="professional-athlete" data-en="Professional Athlete · 6,000 EGP / 3 months" data-ar="الرياضي المحترف · 6,000 جنيه / 3 أشهر">Professional Athlete · 6,000 EGP / 3 months</option>
+              <option value="Very Elite Athlete Package — 12,000 EGP / 3 months" data-package="very-elite-athlete" data-en="Very Elite Athlete · 12,000 EGP / 3 months" data-ar="نخبة الرياضيين · 12,000 جنيه / 3 أشهر">Very Elite Athlete · 12,000 EGP / 3 months</option>
+            </select>
+            <span class="form-error-msg" id="err-package"></span>
+          </div>
+
 
           <!-- Honeypot: visually hidden — bots fill it, humans don't -->
           <input class="form-honeypot" type="text" name="honeypot" tabindex="-1" autocomplete="off"
@@ -1969,19 +1840,6 @@
             </div>
           </div>
 
-          <!-- Row 5: Package Selection (full width) -->
-          <div class="form-group form-group--full">
-            <label class="form-label" for="reg-package" data-en="Choose Your Package *" data-ar="اختر باقتك *">Choose
-              Your Package *</label>
-            <select class="form-select reg-package-select" id="reg-package" name="package" required>
-              <option value="" data-en="— Select a package —" data-ar="— اختر باقة —">— Select a package —</option>
-              <option value="Elite Package — 2.000 LE/Month" data-en="Elite Package · 2.000 LE/Month"
-                data-ar="الباقة ايليت · 2,000 جنيه/شهر">Elite Package · 2.000 LE/Month</option>
-              <option value="Premium Package — 5,000 LE/3 Months" data-en="Premium Package · 5,000 LE/3 Months"
-                data-ar="الباقة بريميوم · 5,000 جنيه/3 أشهر">Premium Package · 5,000 LE/3 Months</option>
-            </select>
-            <span class="form-error-msg" id="err-package"></span>
-          </div>
 
           <!-- Row 6: Health Conditions (full width) -->
           <div class="form-group form-group--full">
@@ -2262,7 +2120,7 @@
     </div><!-- /calc-drawer-body -->
   </div><!-- /calcDrawer -->
 
-  <script src="script.js"></script>
+  <script defer src="script.js"></script>
 </body>
 
 </html>
